@@ -199,6 +199,10 @@ export class WebDocumentation<
         await this.resolveRenderingPromiseIfSet(reason, resolveRendering)
     }
     /// endregion
+    /**
+     * Grabs all needed dom nodes (about this website links and section, code
+     * nodes, headlines and table of contents) from the host dom node.
+     */
     grabDomNodes(): void {
         this.aboutThisWebsiteLinkDomNodes = this.hostDomNode.querySelectorAll(
             this.options.selectors.aboutThisWebsiteLink
@@ -385,11 +389,14 @@ export class WebDocumentation<
     _replaceExcessWithDots(content: string, excess: number): string {
         const wrapper = createDomNodes<HTMLElement>(`<div>${content}</div>`)
 
-        /*
-            Removes given amount of characters from the end of given node's
-            text. Only text nodes are shortened to ensure that no HTML tag
-            will be broken.
-        */
+        /**
+         * Removes given amount of characters from the end of given node's
+         * text. Only text nodes are shortened to ensure that no HTML tag will
+         * be broken.
+         * @param domNode - Node to shorten.
+         * @param excess - Number of characters to remove.
+         * @returns Number of characters which could not be removed.
+         */
         const shorten = (domNode: Node, excess: number): number => {
             const childDomNodes = Array.from(domNode.childNodes).reverse()
             for (const childDomNode of childDomNodes) {

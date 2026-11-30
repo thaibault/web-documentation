@@ -416,6 +416,11 @@ describe('WebDocumentation', () => {
                 text: string
                 children: Array<Item>
             }
+            /**
+             * Converts given (nested) list dom node into a tree of link texts.
+             * @param listDomNode - List dom node to convert.
+             * @returns Tree of items.
+             */
             const toTree = (listDomNode: Element): Array<Item> =>
                 Array.from(listDomNode.children).map((itemDomNode) => {
                     const nestedListDomNode =
