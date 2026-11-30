@@ -28,6 +28,8 @@ Project status
 
 [![code coverage](https://img.shields.io/coverallsCoverage/github/thaibault/web-documentation?label=code%20coverage&style=for-the-badge)](https://coveralls.io/github/thaibault/web-documentation)
 
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_in-GitHub_Codespaces-24292f?style=for-the-badge&logo=github)](https://codespaces.new/thaibault/web-documentation)
+
 <!--|deDE:Einsatzmöglichkeiten-->
 <!--|frFR:Cas d'utilisation-->
 Use case
